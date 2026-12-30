@@ -1,0 +1,1175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="new year photobooth">
+<meta name="theme-color" content="#101a3d">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>New Year Photobooth 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap">
+<style>
+/* Layout: midnight on New Year's Eve. Fireworks and confetti across the top, a gilded camera window in the middle, soft pill controls below. Ivory controls on a changeable background. */
+:root{
+  --cream:#faf3e3;
+  --blush:#f1d58a;
+  --plum:#151b3d;
+  --plum-soft:#545c80;
+  --bg:#101a3d;--on-bg:#f5d98a;--on-soft:#dfe3f5;--accent:#e9c46a;--accent-ink:#151b3d;
+  --gold:#c9a24b;
+  --white:#fffdf7;
+  --line:rgba(47,62,102,.22);
+  --hand:"Pinyon Script", "Snell Roundhand", "Apple Chancery", cursive;
+  --serif:"Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(ellipse at 50% -8%, rgba(233,196,106,.3), transparent 55%),
+    radial-gradient(circle at 10% 82%, rgba(233,196,106,.7) 0 3px, transparent 4px),
+    radial-gradient(circle at 90% 70%, rgba(217,221,232,.6) 0 2px, transparent 3px),
+    radial-gradient(circle at 78% 92%, rgba(255,126,176,.55) 0 3px, transparent 4px),
+    radial-gradient(circle at 22% 58%, rgba(111,211,255,.5) 0 2px, transparent 3px),
+    radial-gradient(circle at 6% 32%, rgba(183,156,255,.55) 0 3px, transparent 4px),
+    radial-gradient(circle at 95% 36%, rgba(233,196,106,.6) 0 2px, transparent 3px);
+  color:var(--on-bg);font-family:var(--serif);font-size:17px;
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;overflow:hidden;
+}
+[hidden]{display:none!important}
+#garland{position:fixed;left:0;top:0;width:100%;height:calc(env(safe-area-inset-top,0px) + 96px);pointer-events:none;z-index:1}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:14px;
+  padding:calc(env(safe-area-inset-top,0px) + 62px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+
+.title{font-family:var(--hand);font-weight:400;margin:0;color:var(--on-bg);line-height:1;text-align:center;
+  font-size:clamp(42px,8vw,64px);position:relative;z-index:2}
+.title .spark{color:var(--accent);font-size:.6em;vertical-align:.35em;margin:0 .15em}
+.subtitle{margin:-6px 0 0;font-style:italic;color:var(--plum-soft);letter-spacing:.18em;font-size:15px;z-index:2}
+
+/* setup */
+#setup{justify-content:center}
+.card{color:var(--plum);width:min(420px,100%);background:var(--white);border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:18px;
+  box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 50px rgba(47,62,102,.12);z-index:2}
+.card p{margin:0;line-height:1.5;color:var(--plum-soft);font-style:italic;text-align:center}
+.preview-lines{text-align:center;display:flex;flex-direction:column;gap:2px}
+.preview-lines .l1{font-family:var(--hand);font-size:34px;color:#a67c1f;line-height:1}
+.preview-lines .l2{letter-spacing:.2em;font-size:15px}
+label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-style:italic;color:var(--plum-soft)}
+input[type=text]{font:17px var(--serif);color:var(--plum);background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:12px 14px;-webkit-user-select:text;user-select:text}
+input[type=text]:focus{outline:2px solid var(--gold);outline-offset:1px}
+
+button{font:500 17px var(--serif);border:0;cursor:pointer;color:var(--plum);border-radius:999px;padding:11px 20px;touch-action:manipulation;background:none}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--accent);color:var(--accent-ink);font-style:italic;box-shadow:0 6px 18px rgba(47,62,102,.25)}
+.primary:active{transform:translateY(1px)}
+.soft{background:var(--white);border:1px solid var(--line);font-style:italic}
+
+/* booth */
+.window{position:relative;flex:1 1 auto;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;z-index:2}
+.frame{position:relative;aspect-ratio:512/470;height:100%;max-width:100%;max-height:100%;background:#0b1230;border-radius:6px;
+  border:10px solid var(--white);box-shadow:0 0 0 1px var(--gold),0 0 0 5px var(--white),0 0 0 6px rgba(214,178,122,.6),0 22px 50px rgba(47,62,102,.18)}
+.frame .inner{position:absolute;inset:0;overflow:hidden;border-radius:2px}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.frame video.mirror{transform:scaleX(-1)}
+.topper{position:absolute;left:50%;top:-34px;transform:translateX(-50%);width:120px;height:52px;z-index:3;pointer-events:none}
+.count{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;color:#fff;text-shadow:0 2px 18px rgba(10,14,40,.65)}
+.count .n{font-family:var(--hand);font-size:min(34vw,34vh);line-height:.9}
+.count .n.pop{animation:pop .9s ease-out}
+.count .msg{font-style:italic;font-size:clamp(16px,2.6vw,22px);letter-spacing:.06em;background:rgba(47,62,102,.35);padding:4px 14px;border-radius:999px}
+@keyframes pop{from{transform:scale(1.25);opacity:0}30%{opacity:1}to{transform:scale(.95);opacity:.9}}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20}
+.flash.go{animation:flash .5s ease-out}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}
+.shotdots{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;background:rgba(255,253,251,.75);padding:6px 10px;border-radius:999px}
+.shotdots i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--plum)}
+.shotdots i.on{background:#c9a24b;border-color:#c9a24b}
+.camerr{color:var(--plum);position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:var(--white)}
+.camerr strong{font-family:var(--hand);font-weight:400;font-size:32px}
+.camerr p{margin:0;max-width:36ch;line-height:1.5;color:var(--plum-soft)}
+
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;z-index:2}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;font-size:16px;background:var(--white);border:1px solid var(--line)}
+.chip[aria-pressed=true]{background:var(--blush);border-color:var(--plum);font-weight:600}
+.chip .dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);flex:none}
+
+.controls{flex:none;display:flex;align-items:center;justify-content:center;gap:22px;z-index:2}
+.shutter{width:88px;height:88px;border-radius:50%;padding:0;background:var(--white);
+  box-shadow:0 0 0 3px var(--bg),0 0 0 5px #c9a24b,0 0 0 9px var(--bg),0 0 0 10px var(--gold),0 10px 24px rgba(47,62,102,.2);
+  font:400 34px var(--hand);color:var(--plum)}
+.shutter:active{transform:scale(.96)}
+.icon-btn{width:46px;height:46px;padding:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--white);border:1px solid var(--line)}
+.icon-btn svg{width:21px;height:21px;stroke:var(--plum);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* result */
+#result{flex-direction:row;justify-content:center;align-items:stretch;gap:28px}
+.preview{flex:1 1 auto;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;z-index:2}
+.preview canvas,.preview img{max-height:100%;max-width:100%;box-shadow:0 2px 4px rgba(47,62,102,.12),0 18px 44px rgba(47,62,102,.22);transform:rotate(-1.2deg);animation:develop 1.4s ease-out}
+@keyframes develop{from{filter:brightness(1.6) saturate(0);transform:rotate(-1.2deg) translateY(-24px)}to{filter:none}}
+@media (prefers-reduced-motion:reduce){.preview canvas,.preview img,.count .n.pop,.rec i{animation:none}}
+.panel{flex:0 0 330px;display:flex;flex-direction:column;justify-content:center;gap:16px;z-index:2;min-height:0;overflow-y:auto;padding:4px}
+.panel h2{font-family:var(--hand);font-weight:400;font-size:44px;margin:0;line-height:1}
+.opt{display:flex;flex-direction:column;gap:8px}
+.opt .lbl{font-style:italic;color:var(--on-soft);font-size:15px}
+.opt .chips{justify-content:flex-start}
+.note{font-size:13px;color:var(--on-soft);margin:0;letter-spacing:.03em;white-space:pre-line}
+.actions{display:flex;flex-direction:column;gap:10px}
+.actions .primary{padding:15px 20px;font-size:20px}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);background:var(--accent);color:var(--accent-ink);font-style:italic;padding:10px 20px;border-radius:999px;z-index:30;box-shadow:0 8px 24px rgba(47,62,102,.3)}
+
+@media (max-width:760px), (max-aspect-ratio:1/1){
+  #result{flex-direction:column;align-items:center;gap:12px}
+  .preview{flex:1 1 40%}
+  .panel{flex:0 1 auto;width:min(460px,100%);gap:10px;justify-content:flex-start}
+  .panel h2{display:none}
+  .opt{gap:6px}
+  .opt .chip{padding:6px 11px;font-size:15px}
+  .actions{flex-direction:row;flex-wrap:wrap}
+  .actions button{flex:1 1 40%}
+}
+
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 16px)}
+.sheet img{max-height:72%;max-width:100%;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto;box-shadow:0 18px 44px rgba(47,62,102,.22)}
+.sheet p{margin:0;text-align:center;max-width:34ch;line-height:1.5;font-style:italic}
+.chip{flex:none;white-space:nowrap}
+.chips.scroll{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;width:100%;padding:2px 4px;scrollbar-width:none}
+.chips.scroll::-webkit-scrollbar{display:none}
+.chips.scroll>:first-child{margin-left:auto}.chips.scroll>:last-child{margin-right:auto}
+#booth .chip{padding:5px 12px;font-size:15px}
+.tlabel{font-style:italic;color:var(--on-soft);font-size:15px;flex:none;align-self:center}
+.count .n{font-family:var(--serif);font-weight:500;font-variant-numeric:lining-nums}
+.card{max-height:100%;overflow-y:auto}
+.verses .chip{padding:5px 12px;font-size:14px;white-space:normal;text-align:left}
+@media (max-width:760px), (max-aspect-ratio:1/1){#resultFilters,#themes{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
+/* gif mode: a small badge while the 3-second clip before each photo is being recorded */
+.rec{position:absolute;top:10px;left:10px;display:flex;align-items:center;gap:7px;padding:4px 12px 4px 10px;border-radius:999px;background:rgba(47,62,102,.55);color:#fff;font-style:italic;font-size:14px;letter-spacing:.06em;z-index:2;pointer-events:none}
+.rec i{width:9px;height:9px;border-radius:50%;background:#ff6b5e;animation:recblink 1s steps(1,end) infinite}
+@keyframes recblink{50%{opacity:.15}}
+/* gif result: the two save buttons sit side by side, and the buttons stay in reach if the panel has to scroll */
+.panel{justify-content:safe center}
+.actions.two{flex-direction:row;flex-wrap:wrap;position:sticky;bottom:0;z-index:3;padding-top:6px;background:linear-gradient(to top,var(--bg) 78%,transparent)}
+.actions.two button{flex:1 1 40%;padding-left:12px;padding-right:12px}
+.actions.two #againBtn{flex-basis:100%}
+@media (min-width:761px) and (min-aspect-ratio:1/1){.panel.gifmode{gap:11px}.panel.gifmode h2{font-size:36px}.panel.gifmode .opt{gap:6px}}
+/* background colour swatches */
+.swatches{display:flex;flex-wrap:wrap;gap:9px;padding:4px}
+.sw{position:relative;flex:none;width:32px;height:32px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.8);box-shadow:0 0 0 1px rgba(0,0,0,.35);display:inline-flex;align-items:center;justify-content:center;font:600 16px/1 var(--serif)}
+.sw[aria-pressed=true],.sw.on{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.sw[aria-pressed=true]::after{content:"✓"}
+#autoSw{border-style:dashed}
+#autoSw::after{content:"↺"}
+#autoSw[aria-pressed=true]::after{content:"✓"}
+.sw.custom{background:conic-gradient(#f45,#fc3,#4d6,#3cf,#66f,#e5d,#f45)}
+.sw.custom i{width:20px;height:20px;border-radius:50%;background:var(--white);color:var(--plum);font-style:normal;display:flex;align-items:center;justify-content:center}
+.sw.custom i::after{content:"+"}
+.sw.custom.on i::after{content:"✓"}
+.sw.custom input{position:absolute;inset:0;width:100%;height:100%;opacity:0;padding:0;border:0;cursor:pointer}
+.sw.custom:focus-within{outline:2px solid var(--gold);outline-offset:4px}
+.preview.quiet>*{animation:none}
+@media (max-width:760px), (max-aspect-ratio:1/1){.swatches{gap:7px}.sw{width:30px;height:30px}
+  /* keep the strip preview a usable size; the options scroll, with the save buttons pinned */
+  #result .preview{flex:1 0 34%}
+  .actions{position:sticky;bottom:0;z-index:3;padding-top:6px;background:linear-gradient(to top,var(--bg) 78%,transparent)}
+}
+</style>
+</head>
+<body>
+<canvas id="garland" aria-hidden="true"></canvas>
+
+<!-- SETUP -->
+<section id="setup" class="screen" hidden>
+  <h1 class="title"><span class="spark">✦</span>New Year Photobooth<span class="spark">✦</span></h1>
+  <form class="card" id="setupForm">
+    <div class="preview-lines" aria-label="Printed on every strip"><span class="l1" id="pvTitle"></span><span class="l2" id="pvDate"></span></div>
+    <p>printed at the bottom of every strip. change it, and add a verse if you like.</p>
+    <label for="ttl">title<input type="text" id="ttl" maxlength="32" autocomplete="off"></label>
+    <label for="dt">date<input type="text" id="dt" maxlength="16" autocomplete="off"></label>
+    <label for="extra">verse or extra line (optional)<input type="text" id="extra" maxlength="40" placeholder="tap a verse below" autocomplete="off"></label>
+    <div class="chips verses" id="verses" role="group" aria-label="Scripture suggestions"></div>
+    <button class="primary" type="submit">open the booth</button>
+  </form>
+</section>
+
+<!-- BOOTH -->
+<section id="booth" class="screen" hidden>
+  <h1 class="title"><span class="spark">✦</span>New Year Photobooth<span class="spark">✦</span></h1>
+  <div class="window">
+    <div class="frame">
+      <svg class="topper" viewBox="0 0 120 52" aria-hidden="true">
+        <g fill="none" stroke="#e8c46a" stroke-width="10" stroke-dasharray="1.6 4.68"><circle cx="14" cy="26" r="8"/><circle cx="106" cy="26" r="8"/></g>
+        <rect x="31" y="12" width="58" height="28" rx="14" fill="#151b3d" stroke="#e8c46a" stroke-width="2"/>
+        <text x="60" y="32.5" text-anchor="middle" font-family="'Times New Roman',serif" font-size="19" letter-spacing="1.5" fill="#f5d98a">2027</text>
+      </svg>
+      <div class="inner">
+        <video id="video" playsinline muted autoplay class="mirror"></video>
+        <div class="shotdots" id="dots" hidden><i></i><i></i><i></i></div>
+        <div class="count" id="count" hidden><span class="n" id="countN"></span><span class="msg" id="countMsg"></span></div>
+        <div class="rec" id="rec" hidden><i></i>recording</div>
+        <div class="camerr" id="camerr" hidden>
+          <strong>the camera isn't on</strong>
+          <p id="camerrMsg">Allow camera access when Safari asks.</p>
+          <button class="primary" id="retryCam" type="button">turn on camera</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chips scroll" id="boothFilters" role="group" aria-label="Filter"></div>
+  <div class="chips scroll" id="modeChips" role="group" aria-label="Save as"><span class="tlabel">save as</span></div>
+  <div class="chips scroll" id="timerChips" role="group" aria-label="Countdown timer"><span class="tlabel">timer</span></div>
+  <div class="controls">
+    <button class="icon-btn" id="settingsBtn" type="button" aria-label="Edit title, date and verse">
+      <svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>
+    </button>
+    <button class="shutter" id="shutter" type="button" aria-label="Start: takes 3 photos, 10 seconds apart">start</button>
+    <button class="icon-btn" id="flipBtn" type="button" aria-label="Switch camera">
+      <svg viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3v12H3z"/><path d="M9 13a3 3 0 0 1 5.2-2"/><path d="M15 13a3 3 0 0 1-5.2 2"/><path d="M14.5 9.5v1.7h-1.7M9.5 16.5v-1.7h1.7"/></svg>
+    </button>
+  </div>
+</section>
+
+<!-- RESULT -->
+<section id="result" class="screen" hidden>
+  <div class="preview" id="preview"></div>
+  <div class="panel">
+    <h2>so blessed!</h2>
+    <div class="opt"><span class="lbl">filter</span><div class="chips" id="resultFilters" role="group" aria-label="Filter"></div></div>
+    <div class="opt"><span class="lbl">design</span><div class="chips" id="themes" role="group" aria-label="Strip design"></div>
+      <span class="lbl">background: <b id="bgName"></b></span>
+      <div class="swatches" id="swatches" role="group" aria-label="Background colour">
+        <span class="sw custom" id="customSw" title="any colour"><i></i><input type="color" id="bgPicker" aria-label="Pick any background colour" value="#101a3d"></span>
+      </div>
+    </div>
+    <div class="opt"><span class="lbl">print size</span>
+      <div class="chips" role="group" aria-label="Print size">
+        <button class="chip" type="button" data-layout="sheet">4×6 · two strips</button>
+        <button class="chip" type="button" data-layout="strip">2×6 · one strip</button>
+      </div>
+    </div>
+    <div class="opt" id="viewOpt" hidden><span class="lbl">preview</span>
+      <div class="chips" role="group" aria-label="Preview">
+        <button class="chip" type="button" data-view="picture">picture</button>
+        <button class="chip" type="button" data-view="gif">animated gif</button>
+      </div>
+    </div>
+    <p class="note" id="sizeNote"></p>
+    <div class="actions" id="actions">
+      <button class="primary" id="saveBtn" type="button">save to photos</button>
+      <button class="primary" id="saveGifBtn" type="button" hidden disabled>save gif</button>
+      <button class="soft" id="againBtn" type="button">take another</button>
+    </div>
+  </div>
+</section>
+
+<div class="flash" id="flash"></div>
+<div class="toast" id="toast" hidden></div>
+<div class="sheet" id="sheet" hidden>
+  <img id="sheetImg" alt="Your photo strip">
+  <p>press and hold the strip, then tap <b>Save to Photos</b>.</p>
+  <button class="primary" id="sheetClose" type="button">done</button>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d){ try { const v = localStorage.getItem("kathybooth." + k); return v === null ? d : v; } catch { return d; } },
+    set(k, v){ try { localStorage.setItem("kathybooth." + k, v); } catch {} }
+  };
+
+  const DEF_TITLE = "Happy New Year!";
+  const DEF_DATE = "12.31.2026";
+  const TIMERS = [3, 5, 7, 10, 15, 20];
+  const VERSES = ["Galatians 2.20", "Family of Love", "家倍愛"];
+  const NIGHT = "#101a3d";
+  const PRESETS = [["midnight navy", NIGHT], ["black", "#000000"], ["deep purple", "#2e1450"], ["dark blue", "#0a2a66"], ["burgundy", "#5a0f24"], ["gold", "#d4af37"], ["silver", "#c4c8d0"]];
+  // readable ink and accent colours for any background
+  function palette(hex){
+    const [r, g, b] = [1, 3, 5].map(i => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= .04045 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); });
+    const L = .2126 * r + .7152 * g + .0722 * b, dark = L < .18, mid = L > .09 && L < .4;
+    return dark
+      ? { dark, ink: mid ? "#ffffff" : "#f5d98a", sub: mid ? "#ffffff" : "#dfe3f5", gold: mid ? "#fff0bd" : "#e9c46a", alt: "#ffffff", party: ["#e9c46a", "#ffffff", "#ff7eb0", "#6fd3ff", "#b79cff"] }
+      : { dark, ink: mid ? "#000000" : "#151b3d", sub: mid ? "#000000" : "#39406b", gold: mid ? "#241900" : "#7a560c", alt: "#151b3d", party: ["#9a6f10", "#151b3d", "#b3245a", "#1769aa", "#5b34a3"] };
+  }
+
+  // Filters: one list of CSS-style steps drives both the live camera preview and the saved photo.
+  const FILTERS = {
+    original:    { label: "original",    ops: [] },
+    natural:     { label: "natural",     ops: [["saturate", 1.3]] },
+    soft:        { label: "soft",        ops: [["saturate", 1.05], ["contrast", .86], ["brightness", 1.08], ["sepia", .1]] },
+    radiant:     { label: "radiant",     ops: [["brightness", 1.16], ["saturate", 1.1], ["contrast", .95]] },
+    rosy:        { label: "rosy",        ops: [["sepia", .18], ["hue-rotate", -22], ["saturate", 1.3], ["brightness", 1.06], ["contrast", .92]] },
+    golden:      { label: "golden",      ops: [["sepia", .22], ["saturate", 1.55], ["brightness", 1.04], ["contrast", 1.02]] },
+    candlelight: { label: "candlelight", ops: [["sepia", .35], ["saturate", 1.4], ["brightness", 1.04], ["contrast", 1.03]] },
+    parchment:   { label: "parchment",   ops: [["sepia", .8], ["contrast", .94], ["brightness", 1.06]] },
+    vintage:     { label: "vintage",     ops: [["sepia", .5], ["contrast", .88], ["brightness", 1.06], ["saturate", 1.15]] },
+    faded:       { label: "faded",       ops: [["contrast", .8], ["brightness", 1.12], ["saturate", .7], ["sepia", .15]] },
+    snowfall:    { label: "snowfall",    ops: [["saturate", .7], ["brightness", 1.14], ["contrast", .92]] },
+    dramatic:    { label: "dramatic",    ops: [["contrast", 1.3], ["saturate", 1.1], ["brightness", .95]] },
+    bw:          { label: "b&w",         ops: [["grayscale", 1], ["contrast", 1.08], ["brightness", 1.02]] },
+    noir:        { label: "noir",        ops: [["grayscale", 1], ["contrast", 1.35], ["brightness", .95]] },
+  };
+
+  const THEMES = {
+    midnight:  { label: "midnight fireworks", bg: NIGHT,     ink: "#f5d98a", sub: "#dfe3f5" },
+    champagne: { label: "champagne toast",    bg: "#f5ead0", ink: "#6b4a10", sub: "#746033" },
+    countdown: { label: "countdown",          bg: "#0b0b0e", ink: "#f0cf7a", sub: "#cfd3dd" },
+    confetti:  { label: "confetti pop",       bg: "#2e1450", ink: "#ffe29a", sub: "#e4d6f5" },
+    olive:     { label: "olive branch",       bg: "#f3f1e0", ink: "#5d6b3a", sub: "#66664a" },
+    grace:     { label: "gift of grace",      bg: "#5a0f24", ink: "#f7e4b4", sub: "#f0c8c2" },
+    hello:     { label: "hello 2027",         bg: "#dfe2ea", ink: "#151b3d", sub: "#454d72" },
+  };
+  // the chosen background (if any) wins over the design's own colours
+  const lookNow = () => { const t = THEMES[state.theme], bg = state.bg || t.bg; return { ...palette(bg), ...(state.bg ? { bg } : t) }; };
+  // swap last season's saved defaults for the new ones; anything typed by hand is kept
+  const saved = (k, old, def) => { const v = store.get(k, def); return v === old ? def : v; };
+
+  const state = {
+    extra: store.get("extra", "Galatians 2.20"),
+    title: saved("title", "Merry Christmas!", DEF_TITLE), date: saved("date", "12.25.2026", DEF_DATE),
+    bg: /^#[0-9a-f]{6}$/i.test(store.get("bg", "")) ? store.get("bg", "") : "",   // "" = each design's own colour
+    quiet: false,
+    timer: TIMERS.includes(+store.get("timer", 10)) ? +store.get("timer", 10) : 10,
+    filter: FILTERS[store.get("filter", "soft")] ? store.get("filter", "soft") : "soft",
+    theme: THEMES[store.get("theme", "midnight")] ? store.get("theme", "midnight") : "midnight",
+    layout: store.get("layout", "sheet"),
+    facing: "user",
+    frames: [],
+    file: null,
+    busy: false,
+    mode: store.get("mode", "picture") === "gif" ? "gif" : "picture",  // what the next session will make
+    clips: [],                       // gif mode: three 3-second clips, one before each photo
+    still: null, view: "picture", viewTouched: false,
+    gif: null, gifURL: null, gifKey: null,
+  };
+
+  // ---------- drawing helpers (shared by the garland and the strips)
+  function rng(seed){ return () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function rrect(ctx, x, y, w, h, r){ ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
+
+  function drawStar(ctx, x, y, r, color, rot = 0){
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const rad = i % 2 ? r * .45 : r, a = -Math.PI / 2 + i * Math.PI / 5;
+      ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+    }
+    ctx.closePath(); ctx.fillStyle = color; ctx.fill(); ctx.restore();
+  }
+  function drawSparkle(ctx, x, y, r, color){
+    ctx.save(); ctx.translate(x, y); ctx.beginPath();
+    ctx.moveTo(0, -r); ctx.quadraticCurveTo(0, 0, r, 0); ctx.quadraticCurveTo(0, 0, 0, r);
+    ctx.quadraticCurveTo(0, 0, -r, 0); ctx.quadraticCurveTo(0, 0, 0, -r);
+    ctx.fillStyle = color; ctx.fill(); ctx.restore();
+  }
+  function drawFirework(ctx, x, y, r, color, n = 16){
+    ctx.save(); ctx.strokeStyle = ctx.fillStyle = color; ctx.lineWidth = Math.max(1.5, r / 20); ctx.lineCap = "round";
+    for (let i = 0; i < n; i++) {
+      const a = i * Math.PI * 2 / n, far = i % 2 ? r * .7 : r, c = Math.cos(a), s = Math.sin(a);
+      ctx.beginPath(); ctx.moveTo(x + c * r * .25, y + s * r * .25); ctx.lineTo(x + c * far * .8, y + s * far * .8); ctx.stroke();
+      ctx.beginPath(); ctx.arc(x + c * far, y + s * far, ctx.lineWidth * .8, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function drawConfetti(ctx, x, y, size, color, rot){
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.fillStyle = color; ctx.fillRect(-size / 2, -size / 5, size, size * .4); ctx.restore();
+  }
+
+  // ---------- confetti, streamers and fireworks across the top of the app
+  function drawGarland(){
+    const c = $("garland"), dpr = Math.min(window.devicePixelRatio || 1, 3);
+    const w = c.clientWidth, h = c.clientHeight;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    const ctx = c.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    const p = palette(state.bg || NIGHT), y0 = h - 90, n = Math.max(6, Math.round(w / 70)), r = rng(2027);
+    for (let i = 0; i < w / 14; i++) drawConfetti(ctx, r() * w, r() * h, 5 + r() * 5, p.party[i % 5], r() * Math.PI);
+    for (let i = 1; i < n; i++) {
+      const x = i * w / n, y = y0 + ((i * 37) % 4) * 7;
+      ctx.strokeStyle = p.gold; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, y); ctx.stroke();
+      drawSparkle(ctx, x, y + 6, 6 + (i % 3) * 3, p.gold);
+    }
+    drawFirework(ctx, w * .09, y0 + 48, 22, p.gold); drawFirework(ctx, w * .91, y0 + 40, 27, p.gold); drawFirework(ctx, w * .74, y0 + 20, 13, p.alt, 12);
+  }
+  // page colours follow the chosen background
+  function applyBg(){
+    const bg = state.bg || NIGHT, p = palette(bg), css = document.documentElement.style;
+    for (const [k, v] of [["bg", bg], ["on-bg", p.ink], ["on-soft", p.sub], ["accent", p.dark ? "#e9c46a" : "#151b3d"], ["accent-ink", p.dark ? "#151b3d" : "#fff8e6"]]) css.setProperty("--" + k, v);
+    document.querySelector('meta[name="theme-color"]').content = bg;
+    drawGarland();
+  }
+  window.addEventListener("resize", drawGarland);
+
+  // ---------- filter math (matches CSS filter functions)
+  function opMatrix([name, v]){
+    // 3x4 affine on 0–255 RGB: [r,g,b,offset] per row
+    const M = (a) => [[a[0],a[1],a[2],0],[a[3],a[4],a[5],0],[a[6],a[7],a[8],0]];
+    if (name === "brightness") return [[v,0,0,0],[0,v,0,0],[0,0,v,0]];
+    if (name === "contrast") { const o = 127.5 * (1 - v); return [[v,0,0,o],[0,v,0,o],[0,0,v,o]]; }
+    if (name === "grayscale") { const s = 1 - v; return M([.2126+.7874*s,.7152-.7152*s,.0722-.0722*s,.2126-.2126*s,.7152+.2848*s,.0722-.0722*s,.2126-.2126*s,.7152-.7152*s,.0722+.9278*s]); }
+    if (name === "sepia") { const s = 1 - v; return M([.393+.607*s,.769-.769*s,.189-.189*s,.349-.349*s,.686+.314*s,.168-.168*s,.272-.272*s,.534-.534*s,.131+.869*s]); }
+    if (name === "saturate") { const s = v; return M([.213+.787*s,.715-.715*s,.072-.072*s,.213-.213*s,.715+.285*s,.072-.072*s,.213-.213*s,.715-.715*s,.072+.928*s]); }
+    if (name === "hue-rotate") { const a = v * Math.PI / 180, c = Math.cos(a), n = Math.sin(a);
+      return M([.213+c*.787-n*.213,.715-c*.715-n*.715,.072-c*.072+n*.928,.213-c*.213+n*.143,.715+c*.285+n*.140,.072-c*.072-n*.283,.213-c*.213-n*.787,.715-c*.715+n*.715,.072+c*.928+n*.072]); }
+    return [[1,0,0,0],[0,1,0,0],[0,0,1,0]];
+  }
+  function compose(A, B){ // apply B, then A
+    const R = [];
+    for (let i = 0; i < 3; i++) {
+      R.push([0,1,2].map(j => A[i][0]*B[0][j] + A[i][1]*B[1][j] + A[i][2]*B[2][j]).concat(A[i][0]*B[0][3] + A[i][1]*B[1][3] + A[i][2]*B[2][3] + A[i][3]));
+    }
+    return R;
+  }
+  function cssFilter(key){
+    const ops = FILTERS[key].ops;
+    return ops.length ? ops.map(([n, v]) => n === "hue-rotate" ? `hue-rotate(${v}deg)` : `${n}(${v})`).join(" ") : "none";
+  }
+  function applyFilter(src, key){
+    const ops = FILTERS[key].ops;
+    if (!ops.length) return src;
+    let m = [[1,0,0,0],[0,1,0,0],[0,0,1,0]];
+    for (const op of ops) m = compose(opMatrix(op), m);
+    const c = document.createElement("canvas"); c.width = src.width; c.height = src.height;
+    const ctx = c.getContext("2d", { willReadFrequently: true }); ctx.drawImage(src, 0, 0);
+    const img = ctx.getImageData(0, 0, c.width, c.height), d = img.data;
+    const [r0, r1, r2] = m;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = d[i], g = d[i+1], b = d[i+2];
+      d[i]   = r0[0]*r + r0[1]*g + r0[2]*b + r0[3];
+      d[i+1] = r1[0]*r + r1[1]*g + r1[2]*b + r1[3];
+      d[i+2] = r2[0]*r + r2[1]*g + r2[2]*b + r2[3];
+    }
+    ctx.putImageData(img, 0, 0);
+    return c;
+  }
+
+  // ---------- option chips
+  function buildChips(container, entries, key, onPick, dot){
+    container.innerHTML = "";
+    for (const [id, item] of Object.entries(entries)) {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "chip"; b.dataset[key] = id;
+      if (dot) { const s = document.createElement("span"); s.className = "dot"; s.style.background = dot(item); b.appendChild(s); }
+      b.appendChild(document.createTextNode(item.label));
+      b.addEventListener("click", () => onPick(id));
+      container.appendChild(b);
+    }
+  }
+  const pickFilter = id => { state.quiet = false; state.filter = id; store.set("filter", id); sync(); if (!$("result").hidden) renderResult(); };
+  buildChips($("boothFilters"), FILTERS, "filter", pickFilter);
+  buildChips($("resultFilters"), FILTERS, "filter", pickFilter);
+  buildChips($("themes"), THEMES, "design", id => { state.quiet = false; state.theme = id; store.set("theme", id); sync(); renderResult(); }, t => t.bg);
+  TIMERS.forEach(sec => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.timer = sec; b.textContent = sec + "s";
+    b.addEventListener("click", () => { if (state.busy) return; state.timer = sec; store.set("timer", sec); sync(); });
+    $("timerChips").appendChild(b);
+  });
+  [["picture", "picture"], ["gif", "gif"]].forEach(([id, label]) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.mode = id; b.textContent = label;
+    b.addEventListener("click", () => { if (state.busy) return; state.mode = id; store.set("mode", id); sync(); });
+    $("modeChips").appendChild(b);
+  });
+  document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
+    state.view = b.dataset.view; state.viewTouched = true; sync(); showPreview();
+  }));
+  document.querySelectorAll("[data-layout]").forEach(b => b.addEventListener("click", () => {
+    state.quiet = false; state.layout = b.dataset.layout; store.set("layout", state.layout); sync(); renderResult();
+  }));
+
+  const custom = $("customSw"), picker = $("bgPicker");
+  [["design’s own", ""], ...PRESETS].forEach(([name, hex]) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "sw"; b.dataset.bg = hex; b.title = name;
+    b.setAttribute("aria-label", "Background: " + name);
+    if (hex) { b.style.background = hex; b.style.color = palette(hex).dark ? "#fff" : "#000"; } else b.id = "autoSw";
+    b.addEventListener("click", () => pickBg(hex));
+    $("swatches").insertBefore(b, custom);
+  });
+  let bgFrame = 0;
+  function pickBg(hex){
+    state.bg = hex; store.set("bg", hex); state.quiet = true; applyBg(); sync();
+    cancelAnimationFrame(bgFrame); if (!$("result").hidden) bgFrame = requestAnimationFrame(renderResult);
+  }
+  for (const ev of ["input", "change"]) picker.addEventListener(ev, () => pickBg(picker.value));
+
+  function sync(){
+    const preset = PRESETS.find(p => p[1] === state.bg), own = !!state.bg && !preset, dot = custom.firstElementChild, auto = $("autoSw"), tbg = THEMES[state.theme].bg;
+    document.querySelectorAll("[data-bg]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.bg === state.bg)));
+    auto.style.background = tbg; auto.style.color = palette(tbg).dark ? "#fff" : "#000";
+    custom.classList.toggle("on", own); dot.style.background = own ? state.bg : ""; dot.style.color = own && palette(state.bg).dark ? "#fff" : "";
+    picker.value = state.bg || NIGHT;
+    $("bgName").textContent = !state.bg ? "design’s own" : preset ? preset[0] : "custom " + state.bg;
+    document.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === state.filter)));
+    document.querySelectorAll("[data-design]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.design === state.theme)));
+    document.querySelectorAll("[data-layout]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.layout === state.layout)));
+    document.querySelectorAll("[data-timer]").forEach(b => b.setAttribute("aria-pressed", String(+b.dataset.timer === state.timer)));
+    document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.mode === state.mode)));
+    document.querySelectorAll("[data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view === state.view)));
+    const gifRes = state.clips.length === 3;
+    $("viewOpt").hidden = !gifRes; $("saveGifBtn").hidden = !gifRes; $("actions").classList.toggle("two", gifRes); document.querySelector(".panel").classList.toggle("gifmode", gifRes);
+    $("saveBtn").textContent = gifRes ? "save picture" : "save to photos";
+    $("shutter").setAttribute("aria-label", state.mode === "gif"
+      ? `Start: takes 3 photos, ${state.timer} seconds apart, with a ${GIF_SECS}-second video before each`
+      : `Start: takes 3 photos, ${state.timer} seconds apart`);
+    $("video").style.filter = cssFilter(state.filter);
+    let note = state.layout === "sheet"
+      ? "1200 × 1800 px · 4×6 in at 300 dpi · cut down the middle for two strips"
+      : "600 × 1800 px · 2×6 in at 300 dpi";
+    if (gifRes) note += state.gif
+      ? `\ngif: one strip · ${GIF_W} × ${GIF_H} px · ${(state.gif.size / 1048576).toFixed(1)} MB`
+      : "\ngif: making it now, one moment…";
+    $("sizeNote").textContent = note;
+  }
+
+  // ---------- screens
+  function show(id){ for (const s of ["setup", "booth", "result"]) $(s).hidden = s !== id; }
+
+  const pv = () => { $("pvTitle").textContent = $("ttl").value.trim() || DEF_TITLE; $("pvDate").textContent = $("dt").value.trim() || DEF_DATE; };
+  $("ttl").addEventListener("input", pv); $("dt").addEventListener("input", pv);
+  VERSES.forEach(txt => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = txt;
+    b.addEventListener("click", () => { $("extra").value = txt; });
+    $("verses").appendChild(b);
+  });
+  function openSetup(){ $("ttl").value = state.title; $("dt").value = state.date; $("extra").value = state.extra; pv(); show("setup"); }
+  $("setupForm").addEventListener("submit", e => {
+    e.preventDefault();
+    state.title = $("ttl").value.trim() || DEF_TITLE; state.date = $("dt").value.trim() || DEF_DATE; state.extra = $("extra").value.trim();
+    store.set("title", state.title); store.set("date", state.date); store.set("extra", state.extra); store.set("setupDone", "1");
+    openBooth();
+  });
+  $("settingsBtn").addEventListener("click", () => { stopCam(); openSetup(); });
+
+  // ---------- camera
+  const video = $("video");
+  let stream = null, wakeLock = null;
+  function stopCam(){ if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; } }
+
+  async function startCam(){
+    $("camerr").hidden = true; stopCam();
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      return camError(location.protocol !== "https:" && location.hostname !== "localhost"
+        ? "The camera only works when this page is opened from an https:// address."
+        : "This browser can't use the camera. Try Safari or Chrome.");
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: false, video: { facingMode: state.facing, width: { ideal: 1920 }, height: { ideal: 1440 } }
+      });
+      video.srcObject = stream;
+      video.classList.toggle("mirror", state.facing === "user");
+      await video.play().catch(() => {});
+      $("shutter").disabled = false;
+    } catch (err) {
+      const denied = err && (err.name === "NotAllowedError" || err.name === "SecurityError");
+      camError(denied
+        ? "Camera access was blocked. In Safari, tap the aA button in the address bar, open Website Settings, set Camera to Allow, then try again."
+        : "Couldn't start the camera (" + (err && err.name || "unknown error") + "). Close other apps using it and try again.");
+    }
+  }
+  function camError(msg){ $("camerrMsg").textContent = msg; $("camerr").hidden = false; $("shutter").disabled = true; }
+  $("retryCam").addEventListener("click", startCam);
+  $("flipBtn").addEventListener("click", () => { if (state.busy) return; state.facing = state.facing === "user" ? "environment" : "user"; startCam(); });
+
+  async function keepAwake(){
+    try { if ("wakeLock" in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request("screen"); wakeLock.addEventListener("release", () => wakeLock = null); } } catch {}
+  }
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") { keepAwake(); if (!$("booth").hidden && !stream && !state.busy) startCam(); }
+  });
+
+  function openBooth(){
+    cancelGif(); state.clips = []; state.still = null; state.quiet = false;
+    $("dots").hidden = true; $("count").hidden = true; $("rec").hidden = true;
+    show("booth"); sync(); startCam(); keepAwake();
+  }
+
+  // ---------- sounds
+  let actx = null;
+  function audio(){ try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === "suspended") actx.resume(); return actx; } catch { return null; } }
+  function chime(freq, dur, vol){
+    const a = audio(); if (!a) return;
+    const o = a.createOscillator(), g = a.createGain();
+    o.type = "sine"; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol, a.currentTime); g.gain.exponentialRampToValueAtTime(.0001, a.currentTime + dur);
+    o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + dur);
+  }
+  function shutterSound(){
+    const a = audio(); if (!a) return;
+    const len = a.sampleRate * .12, buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    const s = a.createBufferSource(), g = a.createGain(); g.gain.value = .3;
+    s.buffer = buf; s.connect(g).connect(a.destination); s.start();
+  }
+
+  // ---------- shooting: 3 photos, 10-second countdown before each
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const CHEERS = ["new year, new mercies!", "cheers to 2027!", "happy new year!"];
+
+  async function countdown(shot, rec){
+    const n = $("countN");
+    $("count").hidden = false;
+    for (let i = state.timer; i > 0; i--) {
+      if (rec && i === GIF_SECS) rec.start();
+      n.textContent = i; n.classList.remove("pop"); void n.offsetWidth; n.classList.add("pop");
+      $("countMsg").textContent = i > Math.min(3, state.timer - 1) ? `photo ${shot} of 3 · ${CHEERS[shot - 1]}` : "smile!";
+      if (i <= 3) chime(i === 1 ? 1046 : 784, .18, .14); else chime(1318, .05, .03);
+      await sleep(1000);
+    }
+    $("count").hidden = true;
+  }
+
+  function capture(maxW = 1600){
+    const vw = video.videoWidth, vh = video.videoHeight, ratio = PW / PH;
+    let sw = vw, sh = vw / ratio;
+    if (sh > vh) { sh = vh; sw = vh * ratio; }
+    const sx = (vw - sw) / 2, sy = (vh - sh) / 2;
+    const W = Math.min(maxW, Math.round(sw)), H = Math.round(W / ratio);
+    const c = document.createElement("canvas"); c.width = W; c.height = H;
+    const ctx = c.getContext("2d", maxW < 1600 ? { willReadFrequently: true } : undefined);   // small gif clip frames get read back
+    if (state.facing === "user") { ctx.translate(W, 0); ctx.scale(-1, 1); }
+    ctx.drawImage(video, sx, sy, sw, sh, 0, 0, W, H);
+    return c;
+  }
+
+  // gif mode: keeps the video of the last 3 seconds before each photo (small frames, ~10 per second)
+  function makeRecorder(){
+    const frames = []; let timer = 0;
+    const snap = () => frames.push({ t: performance.now(), c: capture(CLIP_W) });
+    const stop = () => { clearInterval(timer); $("rec").hidden = true; };
+    return {
+      start(){ snap(); timer = setInterval(snap, 1000 / GIF_FPS); $("rec").hidden = false; },
+      cancel: stop,
+      finish(){
+        stop(); snap();
+        // pick exactly GIF_FRAMES frames evenly spread over the final GIF_SECS seconds, ending on the photo itself
+        const end = frames[frames.length - 1].t, span = GIF_SECS * 1000, out = [];
+        for (let k = 0; k < GIF_FRAMES; k++) {
+          const want = end - span + (k + 1) * span / GIF_FRAMES;
+          let best = frames[0], bd = Infinity;
+          for (const f of frames) { const d = Math.abs(f.t - want); if (d < bd) { bd = d; best = f; } }
+          out.push(best.c);
+        }
+        return out;
+      }
+    };
+  }
+
+  async function runSession(){
+    if (state.busy || !stream || !video.videoWidth) return;
+    state.busy = true; state.frames = []; state.clips = []; cancelGif();
+    const wantGif = state.mode === "gif"; let rec = null;
+    for (const id of ["shutter", "flipBtn", "settingsBtn"]) $(id).disabled = true;
+    const dots = [...$("dots").children]; dots.forEach(d => d.classList.remove("on")); $("dots").hidden = false;
+    audio(); keepAwake();
+    try {
+      for (let i = 0; i < 3; i++) {
+        rec = wantGif ? makeRecorder() : null;
+        await countdown(i + 1, rec);
+        const f = $("flash"); f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+        shutterSound();
+        state.frames.push(capture());
+        if (rec) { state.clips.push(rec.finish()); rec = null; }
+        dots[i].classList.add("on");
+        await sleep(500);
+      }
+      stopCam();
+      state.view = "picture"; state.viewTouched = false;
+      show("result"); sync();
+      await renderResult();
+    } finally {
+      if (rec) rec.cancel();
+      state.busy = false;
+      for (const id of ["shutter", "flipBtn", "settingsBtn"]) $(id).disabled = false;
+    }
+  }
+  $("shutter").addEventListener("click", runSession);
+  document.addEventListener("keydown", e => {
+    if ((e.code === "Space" || e.code === "Enter") && !$("booth").hidden && document.activeElement.tagName !== "INPUT") { e.preventDefault(); runSession(); }
+  });
+
+  // ---------- strip: 2×6 in at 300 dpi = 600 × 1800 px
+  const SW = 600, SH = 1800, SIDE = 44, TOP = 44, PAD = 28, GAP = 14, FOOT = 288;
+  const PW = SW - SIDE * 2, PH = Math.floor((SH - TOP - PAD - GAP * 2 - FOOT) / 3);
+  const FOOT_TOP = TOP + 3 * PH + 2 * GAP, FOOT_H = SH - FOOT_TOP - PAD;
+
+  function fitFont(ctx, text, fontFn, size, maxW){
+    let s = size; ctx.font = fontFn(s);
+    while (ctx.measureText(text).width > maxW && s > 16) { s -= 2; ctx.font = fontFn(s); }
+    return s;
+  }
+  function spaced(ctx, text, cx, y, spacing){
+    const widths = [...text].map(ch => ctx.measureText(ch).width);
+    const total = widths.reduce((a, b) => a + b, 0) + spacing * (text.length - 1);
+    let x = cx - total / 2; const prev = ctx.textAlign; ctx.textAlign = "left";
+    [...text].forEach((ch, i) => { ctx.fillText(ch, x, y); x += widths[i] + spacing; });
+    ctx.textAlign = prev;
+  }
+
+  function leaf(ctx, x, y, len, ang, color){
+    ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.fillStyle = color;
+    ctx.beginPath(); ctx.ellipse(len / 2, 0, len / 2, len / 5, 0, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  }
+
+  function decorate(ctx, ox, theme, textBox, c){
+    const r = rng({ midnight: 11, champagne: 23, countdown: 37, confetti: 41, olive: 53, grace: 61, hello: 67 }[theme]);
+    const L = ox + SIDE, T = FOOT_TOP, cx = ox + SW / 2;
+    const clear = (x, y, pad = 14) => x > textBox.x0 - pad && x < textBox.x1 + pad && y > textBox.y0 - pad && y < textBox.y1 + pad;
+    const near = (w, h) => (x, y) => Math.abs(x - cx) < w && y < T + h;
+    const sprinkle = (n, skip) => {
+      let placed = 0, tries = 0;
+      while (placed < n && tries++ < 500) {
+        const x = L + 10 + r() * (PW - 20), y = T + 14 + r() * (FOOT_H - 24);
+        if (clear(x, y, 18) || (skip && skip(x, y))) continue;
+        if (placed % 3 === 0) drawStar(ctx, x, y, 4 + r() * 4, c.gold, r() * Math.PI);
+        else drawSparkle(ctx, x, y, 5 + r() * 7, placed % 2 ? c.alt : c.gold);
+        placed++;
+      }
+    };
+    const scatter = (n, skip) => {
+      let placed = 0, tries = 0;
+      while (placed < n && tries++ < 600) {
+        const x = ox + 14 + r() * (SW - 28), y = T + 6 + r() * (FOOT_H + 8);
+        if (clear(x, y, 16) || (skip && skip(x, y))) continue;
+        drawConfetti(ctx, x, y, 9 + r() * 9, c.party[placed++ % 5], r() * Math.PI);
+      }
+    };
+    const glow = (x, y, rad) => {
+      const g = ctx.createRadialGradient(x, y, 2, x, y, rad); g.addColorStop(0, "rgba(240,207,122,.55)"); g.addColorStop(1, "rgba(240,207,122,0)");
+      ctx.save(); ctx.beginPath(); ctx.rect(ox, T, SW, FOOT_H + PAD); ctx.clip();
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rad, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    };
+    const year = (y, size) => { ctx.save(); ctx.font = `${size}px "Times New Roman", Times, serif`; ctx.textAlign = "center"; ctx.fillStyle = c.gold; ctx.fillText("2027", cx, y); ctx.restore(); };
+    const line = (color, width, draw) => { ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath(); draw(); ctx.stroke(); ctx.restore(); };
+
+    if (theme === "midnight") {
+      glow(cx, T + 52, 74); year(T + 70, 52);
+      drawFirework(ctx, cx - 132, T + 56, 46, c.gold); drawFirework(ctx, cx + 132, T + 50, 46, c.party[2]);
+      drawFirework(ctx, cx - 212, T + 34, 22, c.party[3], 12); drawFirework(ctx, cx + 214, T + 30, 22, c.alt, 12);
+      sprinkle(18, near(195, 108));
+    }
+    if (theme === "champagne") {
+      const flute = (x, tilt) => {
+        ctx.save(); ctx.translate(x, T + 102); ctx.rotate(tilt);
+        ctx.fillStyle = "rgba(226,178,60,.75)"; ctx.beginPath(); ctx.moveTo(-13, -72); ctx.quadraticCurveTo(-12, -42, 0, -38); ctx.quadraticCurveTo(12, -42, 13, -72); ctx.fill();
+        line(c.gold, 3, () => { ctx.moveTo(-15, -88); ctx.quadraticCurveTo(-14, -40, 0, -36); ctx.quadraticCurveTo(14, -40, 15, -88); ctx.moveTo(0, -36); ctx.lineTo(0, -3); ctx.moveTo(-14, -2); ctx.lineTo(14, -2); });
+        ctx.restore();
+      };
+      glow(cx, T + 30, 56); flute(cx - 34, .22); flute(cx + 34, -.22); drawSparkle(ctx, cx, T + 14, 14, c.gold);
+      for (let i = 0; i < 16; i++) { const x = cx + (i % 2 ? -1 : 1) * (62 + r() * 150), y = T + 16 + r() * 84; line(c.gold, 1.5, () => ctx.arc(x, y, 3 + r() * 5, 0, Math.PI * 2)); }
+      sprinkle(10, near(70, 112));
+    }
+    if (theme === "countdown") {   // five to midnight
+      const cy = T + 54, hand = (a, len, w) => line(c.gold, w, () => { ctx.moveTo(cx, cy); ctx.lineTo(cx + Math.sin(a) * len, cy - Math.cos(a) * len); });
+      glow(cx, cy, 72);
+      line(c.gold, 3, () => ctx.arc(cx, cy, 46, 0, Math.PI * 2));
+      for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6; line(c.gold, i % 3 ? 1.5 : 3, () => { ctx.moveTo(cx + Math.sin(a) * 36, cy - Math.cos(a) * 36); ctx.lineTo(cx + Math.sin(a) * 41, cy - Math.cos(a) * 41); }); }
+      hand(-.04, 23, 5); hand(-Math.PI / 6, 34, 3);
+      drawFirework(ctx, cx - 140, T + 52, 38, c.alt); drawFirework(ctx, cx + 140, T + 52, 38, c.alt);
+      sprinkle(16, near(190, 108));
+    }
+    if (theme === "confetti") {
+      [[-150, 2], [0, 3], [150, 4]].forEach(([dx, k]) => line(c.party[k], 4, () => {
+        for (let i = 0; i <= 40; i++) ctx.lineTo(cx + dx - 55 + i * 2.75, T + 30 + Math.abs(dx) / 8 + Math.sin(i / 3.2) * 11);
+      }));
+      scatter(80);
+    }
+    if (theme === "grace") {
+      const cy = T + 48;
+      glow(cx, cy, 66);
+      for (let k = 0; k < 16; k++) {
+        const a = k * Math.PI / 8, r1 = k % 2 ? 52 : 62;
+        line(c.gold, 1.5, () => { ctx.moveTo(cx + Math.cos(a) * 38, cy + Math.sin(a) * 34); ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1 * .9); });
+      }
+      ctx.fillStyle = c.gold; ctx.fillRect(cx - 5.5, T + 8, 11, 84); ctx.fillRect(cx - 26, T + 31.5, 52, 11);
+      drawFirework(ctx, cx - 120, T + 56, 40, c.party[2]); drawFirework(ctx, cx + 120, T + 56, 40, c.alt);
+      sprinkle(16, near(170, 108));
+    }
+    if (theme === "hello") {
+      glow(cx, T + 56, 110); year(T + 86, 100);
+      scatter(44, near(150, 108)); sprinkle(8, near(150, 108));
+    }
+    if (theme === "olive") {
+      const pt = t => [L + 4 + (PW - 8) * t, T + 28 + 26 * Math.sin(Math.PI * t)];
+      line("#7a8a4a", 3, () => { for (let i = 0; i <= 40; i++) ctx.lineTo(...pt(i / 40)); });
+      for (let i = 1; i <= 17; i++) {
+        const [x, y] = pt(i / 18), side = i % 2 ? -1 : 1;
+        leaf(ctx, x, y, 30, side * .75, i % 2 ? "#8a9a55" : "#6f7f3f");
+        if (i % 4 === 0) { ctx.fillStyle = c.dark ? "#d8cfee" : "#4a4358"; ctx.beginPath(); ctx.ellipse(x + 6, y - side * 12, 5, 7, 0, 0, Math.PI * 2); ctx.fill(); }
+      }
+      sprinkle(12, near(260, 92));
+    }
+  }
+
+  // filtered photos are cached so colour and design changes redraw quickly
+  const filterCache = new WeakMap();
+  function filtered(f){
+    let hit = filterCache.get(f);
+    if (!hit || hit.key !== state.filter) filterCache.set(f, hit = { key: state.filter, c: applyFilter(f, state.filter) });
+    return hit.c;
+  }
+
+  function drawStrip(ctx, ox, photos = true){
+    const t = lookNow();
+    ctx.fillStyle = t.bg; ctx.fillRect(ox, 0, SW, SH);
+
+    if (photos) state.frames.forEach((f, i) => {
+      const y = TOP + i * (PH + GAP);
+      ctx.drawImage(filtered(f), ox + SIDE, y, PW, PH);
+    });
+
+    const cx = ox + SW / 2;
+    const maxW = PW - 40;
+    const hasExtra = !!state.extra;
+    const shift = { midnight: 46, champagne: 52, countdown: 52, confetti: 26, olive: 24, grace: 52, hello: 52 }[state.theme];
+    const block = hasExtra ? 150 : 106;
+    const top = FOOT_TOP + (FOOT_H - block) / 2 + shift;
+
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    const hand = s => `${s}px "Pinyon Script", "Bradley Hand", cursive`;
+    const s1 = fitFont(ctx, state.title, hand, 92, maxW);
+    const titleY = top + Math.round(s1 * .72);
+    ctx.font = hand(s1);
+    const titleW = ctx.measureText(state.title).width;
+
+    ctx.font = '500 30px "Cormorant Garamond", Georgia, serif';
+    const dateY = titleY + 44;
+    let extraY = dateY, s3 = 0;
+    if (hasExtra) {
+      s3 = fitFont(ctx, state.extra, s => `italic 400 ${s}px "Cormorant Garamond", Georgia, serif`, 28, maxW);
+      extraY = dateY + 40;
+    }
+    const box = { x0: cx - titleW / 2, x1: cx + titleW / 2, y0: titleY - s1 * .7, y1: (hasExtra ? extraY : dateY) + 10 };
+    decorate(ctx, ox, state.theme, box, t);
+
+    ctx.fillStyle = t.ink; ctx.font = hand(s1); ctx.fillText(state.title, cx, titleY);
+    ctx.fillStyle = t.sub; ctx.font = '500 30px "Cormorant Garamond", Georgia, serif';
+    spaced(ctx, state.date, cx, dateY, 6);
+    if (hasExtra) {
+      ctx.font = `italic 400 ${s3}px "Cormorant Garamond", Georgia, serif`;
+      ctx.fillText(state.extra, cx, extraY);
+    }
+  }
+
+  let renderToken = 0;
+  const gifKey = () => state.filter + "|" + state.theme + "|" + state.bg;   // the gif depends on these, not on print size
+  async function renderResult(){
+    if (!state.frames.length) return;
+    const token = ++renderToken;
+    if (state.gifKey !== gifKey()) cancelGif();
+    try {
+      await Promise.all([
+        document.fonts.load('92px "Pinyon Script"'),
+        document.fonts.load('500 34px "Cormorant Garamond"'),
+        document.fonts.load('italic 400 32px "Cormorant Garamond"')
+      ]);
+    } catch {}
+    if (token !== renderToken) return;
+    const sheet = state.layout === "sheet";
+    const c = document.createElement("canvas");
+    c.width = sheet ? SW * 2 : SW; c.height = SH;
+    const ctx = c.getContext("2d");
+    drawStrip(ctx, 0);
+    if (sheet) {
+      drawStrip(ctx, SW);
+      ctx.strokeStyle = lookNow().ink; ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(SW, 0); ctx.lineTo(SW, 22); ctx.moveTo(SW, SH - 22); ctx.lineTo(SW, SH); ctx.stroke();
+    }
+    if (token !== renderToken) return;
+    const old = state.still; state.still = c; showPreview();
+    if (old) old.width = old.height = 0;   // frees canvas memory on iOS
+
+    state.file = null; $("saveBtn").disabled = true;
+    const blob = await new Promise(res => c.toBlob(res, "image/jpeg", 0.95));
+    if (token !== renderToken) return;
+    const now = new Date(), stamp = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, "0")).join("");
+    state.file = new File([blob], `kathys-new-year-photobooth-${stamp}${sheet ? "-4x6" : "-2x6"}.jpg`, { type: "image/jpeg" });
+    $("saveBtn").disabled = false;
+    scheduleGif();
+  }
+
+  // the preview shows the still picture, or the animated gif once it is ready and picked
+  function showPreview(){
+    const box = $("preview"); box.innerHTML = ""; box.classList.toggle("quiet", state.quiet);
+    if (state.clips.length === 3 && state.view === "gif" && state.gifURL) {
+      const im = new Image(); im.alt = "Your animated photo strip"; im.src = state.gifURL; box.appendChild(im);
+    } else if (state.still) box.appendChild(state.still);
+  }
+
+  // ---------- gif: the 3 seconds before each photo play side by side in one animated strip, then it holds on the photos
+  const GIF_SECS = 3, GIF_FPS = 10, GIF_FRAMES = GIF_SECS * GIF_FPS, GIF_DELAY = Math.round(100 / GIF_FPS);
+  const GIF_SCALE = .5, GIF_W = Math.round(SW * GIF_SCALE), GIF_H = Math.round(SH * GIF_SCALE);
+  const CLIP_W = Math.round(PW * GIF_SCALE), CLIP_H = Math.round(PH * GIF_SCALE);
+
+  let gifTimer = 0, gifToken = 0;
+  function cancelGif(){
+    gifToken++; clearTimeout(gifTimer);
+    if (state.gifURL) { URL.revokeObjectURL(state.gifURL); state.gifURL = null; }
+    state.gif = null; state.gifKey = null;
+    const b = $("saveGifBtn"); b.disabled = true; b.textContent = "making gif…";
+  }
+  function scheduleGif(){
+    if (state.clips.length !== 3) return;
+    if (state.gifKey === gifKey()) { sync(); showPreview(); return; }   // already built (or building) for this look
+    cancelGif();
+    state.gifKey = gifKey();
+    const my = gifToken;
+    sync();
+    gifTimer = setTimeout(() => buildGif(my), 400);
+  }
+
+  // <gif-encoder>  (no libraries: one shared 256-colour palette, ordered dithering on the photos, LZW)
+  const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => (v - 7.5) * .8);
+
+  function newHist(){ return { n: new Uint32Array(32768), r: new Float64Array(32768), g: new Float64Array(32768), b: new Float64Array(32768) }; }
+  function addHist(h, d){
+    for (let i = 0; i < d.length; i += 4) {
+      const R = d[i], G = d[i + 1], B = d[i + 2], k = ((R >> 3) << 10) | ((G >> 3) << 5) | (B >> 3);
+      h.n[k]++; h.r[k] += R; h.g[k] += G; h.b[k] += B;
+    }
+  }
+  function medianCut(h, max){
+    const keys = [];
+    for (let k = 0; k < 32768; k++) if (h.n[k]) keys.push(k);
+    const stat = list => {
+      let pop = 0, r0 = 31, r1 = 0, g0 = 31, g1 = 0, b0 = 31, b1 = 0;
+      for (const k of list) {
+        pop += h.n[k];
+        const r = k >> 10, g = (k >> 5) & 31, b = k & 31;
+        if (r < r0) r0 = r; if (r > r1) r1 = r; if (g < g0) g0 = g; if (g > g1) g1 = g; if (b < b0) b0 = b; if (b > b1) b1 = b;
+      }
+      return { list, pop, rr: r1 - r0, gg: g1 - g0, bb: b1 - b0 };
+    };
+    const boxes = [stat(keys)];
+    while (boxes.length < max) {
+      let bi = -1, best = 0;
+      for (let i = 0; i < boxes.length; i++) {
+        const b = boxes[i]; if (b.list.length < 2) continue;
+        const sc = b.pop * Math.max(b.rr, b.gg, b.bb);
+        if (sc > best) { best = sc; bi = i; }
+      }
+      if (bi < 0) break;
+      const b = boxes[bi];
+      const shift = (b.gg * 1.3 >= b.rr && b.gg * 1.3 >= b.bb) ? 5 : (b.rr >= b.bb ? 10 : 0);   // green counts a bit more
+      b.list.sort((x, y) => ((x >> shift) & 31) - ((y >> shift) & 31));
+      let acc = 0, cut = 0; const half = b.pop / 2;
+      for (; cut < b.list.length - 1; cut++) { acc += h.n[b.list[cut]]; if (acc >= half) break; }
+      cut = Math.min(cut, b.list.length - 2);
+      boxes.splice(bi, 1, stat(b.list.slice(0, cut + 1)), stat(b.list.slice(cut + 1)));
+    }
+    return boxes.map(b => {
+      let n = 0, r = 0, g = 0, bl = 0;
+      for (const k of b.list) { n += h.n[k]; r += h.r[k]; g += h.g[k]; bl += h.b[k]; }
+      return [Math.round(r / n), Math.round(g / n), Math.round(bl / n)];
+    });
+  }
+  function buildLut(pal, h){   // 15-bit colour -> nearest palette index
+    const lut = new Uint8Array(32768), n = pal.length;
+    const pr = new Int32Array(n), pg = new Int32Array(n), pb = new Int32Array(n);
+    pal.forEach((c, j) => { pr[j] = c[0]; pg[j] = c[1]; pb[j] = c[2]; });
+    for (let k = 0; k < 32768; k++) {
+      let r, g, b;
+      if (h.n[k]) { r = h.r[k] / h.n[k]; g = h.g[k] / h.n[k]; b = h.b[k] / h.n[k]; }
+      else { r = ((k >> 10) << 3) | 4; g = (((k >> 5) & 31) << 3) | 4; b = ((k & 31) << 3) | 4; }
+      let best = 0, bd = Infinity;
+      for (let j = 0; j < n; j++) {
+        const dr = r - pr[j], dg = g - pg[j], db = b - pb[j], d = dr * dr * 2 + dg * dg * 4 + db * db * 3;
+        if (d < bd) { bd = d; best = j; }
+      }
+      lut[k] = best;
+    }
+    return lut;
+  }
+  function quantize(d, w, h, lut){   // RGBA -> palette indices, with a fixed dither pattern (so it doesn't shimmer between frames)
+    const out = new Uint8Array(w * h);
+    let p = 0;
+    for (let y = 0; y < h; y++) {
+      const row = (y & 3) << 2;
+      for (let x = 0; x < w; x++, p++) {
+        const t = BAYER[row | (x & 3)], o = p << 2;
+        let r = d[o] + t, g = d[o + 1] + t, b = d[o + 2] + t;
+        r = r < 0 ? 0 : r > 255 ? 255 : r; g = g < 0 ? 0 : g > 255 ? 255 : g; b = b < 0 ? 0 : b > 255 ? 255 : b;
+        out[p] = lut[((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3)];
+      }
+    }
+    return out;
+  }
+
+  const lzwCode = new Int32Array(4096 * 256), lzwSeen = new Int32Array(4096 * 256);
+  let lzwGen = 0;
+  function lzw(px){   // GIF-flavoured LZW, 8-bit indices
+    const min = 8, clear = 256, eoi = 257;
+    const out = new Uint8Array(px.length * 2 + 1024);
+    let o = 0, cur = 0, bits = 0, size = min + 1, next = eoi + 1, gen = ++lzwGen;
+    const put = c => { cur |= c << bits; bits += size; while (bits >= 8) { out[o++] = cur & 255; cur >>>= 8; bits -= 8; } };
+    put(clear);
+    let prefix = px[0];
+    for (let i = 1; i < px.length; i++) {
+      const k = px[i], key = (prefix << 8) | k;
+      if (lzwSeen[key] === gen) { prefix = lzwCode[key]; continue; }
+      put(prefix);
+      if (next === 4096) { put(clear); next = eoi + 1; size = min + 1; gen = ++lzwGen; }
+      else { if (next >= (1 << size)) size++; lzwCode[key] = next++; lzwSeen[key] = gen; }
+      prefix = k;
+    }
+    put(prefix); put(eoi);
+    if (bits > 0) out[o++] = cur & 255;
+    return out.subarray(0, o);
+  }
+  function gifHeader(W, H, pal){
+    const out = new Uint8Array(6 + 7 + 768 + 19);
+    let o = 0;
+    out.set([71, 73, 70, 56, 57, 97], o); o += 6;                                   // GIF89a
+    out.set([W & 255, W >> 8, H & 255, H >> 8, 0xF7, 0, 0], o); o += 7;             // 256-colour global table
+    for (let i = 0; i < 256; i++) { const c = pal[i] || [0, 0, 0]; out[o++] = c[0]; out[o++] = c[1]; out[o++] = c[2]; }
+    out.set([0x21, 0xFF, 11, 78, 69, 84, 83, 67, 65, 80, 69, 50, 46, 48, 3, 1, 0, 0, 0], o);   // NETSCAPE2.0: loop forever
+    return out;
+  }
+  function frameBlock(px, W, H, delay){   // delay in 1/100 s
+    const data = lzw(px), blocks = Math.ceil(data.length / 255);
+    const out = new Uint8Array(8 + 10 + 1 + data.length + blocks + 1);
+    let o = 0;
+    out.set([0x21, 0xF9, 4, 0x04, delay & 255, delay >> 8, 0, 0], o); o += 8;
+    out.set([0x2C, 0, 0, 0, 0, W & 255, W >> 8, H & 255, H >> 8, 0], o); o += 10;
+    out[o++] = 8;
+    for (let i = 0; i < data.length; i += 255) {
+      const n = Math.min(255, data.length - i);
+      out[o++] = n; out.set(data.subarray(i, i + n), o); o += n;
+    }
+    out[o++] = 0;
+    return out;
+  }
+  // </gif-encoder>
+
+  async function buildGif(my){
+    const live = () => my === gifToken;
+    const label = t => { $("saveGifBtn").textContent = t; };
+    try {
+      try {
+        await Promise.all([
+          document.fonts.load('92px "Pinyon Script"'),
+          document.fonts.load('500 34px "Cormorant Garamond"'),
+          document.fonts.load('italic 400 32px "Cormorant Garamond"')
+        ]);
+      } catch {}
+      if (!live()) return;
+      const clips = state.clips, stills = state.frames, filter = state.filter;
+      const W = GIF_W, H = GIF_H, cw = CLIP_W, ch = CLIP_H, s = GIF_SCALE;
+      const mk = (w, h) => { const r = document.createElement("canvas"); r.width = w; r.height = h; return r; };
+
+      // the strip's design and footer text, drawn once without photos, then shrunk
+      const full = mk(SW, SH); drawStrip(full.getContext("2d"), 0, false);
+      const bg = mk(W, H), bctx = bg.getContext("2d", { willReadFrequently: true });
+      bctx.imageSmoothingQuality = "high"; bctx.drawImage(full, 0, 0, W, H);
+      const bgData = bctx.getImageData(0, 0, W, H).data;
+
+      // photo slots: resize (in halves, so it stays smooth) and apply the chosen filter
+      const fit = c => {
+        if (c.width === cw && c.height === ch) return c;
+        let src = c;
+        while (src.width > cw * 2) {
+          const t = mk(Math.ceil(src.width / 2), Math.ceil(src.height / 2)), x = t.getContext("2d", { willReadFrequently: true });
+          x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, t.width, t.height); src = t;
+        }
+        const r = mk(cw, ch), x = r.getContext("2d", { willReadFrequently: true }); x.imageSmoothingQuality = "high"; x.drawImage(src, 0, 0, cw, ch);
+        return r;
+      };
+      const ready = new Map();
+      const prep = c => { let r = ready.get(c); if (!r) { r = applyFilter(fit(c), filter); ready.set(c, r); } return r; };
+      const pixels = c => c.getContext("2d").getImageData(0, 0, cw, ch).data;
+
+      // one palette for the whole gif, built from the backdrop plus a spread of frames
+      const hist = newHist(); addHist(hist, bgData);
+      for (let i = 0; i < 3; i++) {
+        for (const f of [0, 6, 12, 18, 24, GIF_FRAMES - 1]) addHist(hist, pixels(prep(clips[i][f])));
+        addHist(hist, pixels(prep(stills[i])));
+      }
+      await sleep(0); if (!live()) return;
+      const pal = medianCut(hist, 256), lut = buildLut(pal, hist);
+      await sleep(0); if (!live()) return;
+
+      const bgIdx = new Uint8Array(W * H);
+      for (let p = 0, o = 0; p < bgIdx.length; p++, o += 4) bgIdx[p] = lut[((bgData[o] >> 3) << 10) | ((bgData[o + 1] >> 3) << 5) | (bgData[o + 2] >> 3)];
+
+      const sx = Math.round(SIDE * s), sy = [0, 1, 2].map(i => Math.round((TOP + i * (PH + GAP)) * s));
+      const qcache = new Map();
+      const quant = c => { let q = qcache.get(c); if (!q) { q = quantize(pixels(prep(c)), cw, ch, lut); qcache.set(c, q); } return q; };
+      const compose = pick => {
+        const idx = bgIdx.slice();
+        for (let i = 0; i < 3; i++) {
+          const q = quant(pick(i));
+          for (let y = 0; y < ch; y++) idx.set(q.subarray(y * cw, (y + 1) * cw), (sy[i] + y) * W + sx);
+        }
+        return idx;
+      };
+
+      const parts = [gifHeader(W, H, pal)];
+      for (let f = 0; f < GIF_FRAMES; f++) {
+        parts.push(frameBlock(compose(i => clips[i][f]), W, H, GIF_DELAY));
+        label(`making gif… ${Math.round((f + 1) / (GIF_FRAMES + 1) * 100)}%`);
+        await sleep(0); if (!live()) return;
+      }
+      parts.push(frameBlock(compose(i => stills[i]), W, H, 200));   // hold on the real photos for 2 s
+      parts.push(new Uint8Array([0x3B]));
+      const blob = new Blob(parts, { type: "image/gif" });
+
+      if (!live()) return;
+      const now = new Date(), stamp = [now.getHours(), now.getMinutes(), now.getSeconds()].map(n => String(n).padStart(2, "0")).join("");
+      state.gif = new File([blob], `kathys-new-year-photobooth-${stamp}.gif`, { type: "image/gif" });
+      state.gifURL = URL.createObjectURL(blob);
+      label("save gif"); $("saveGifBtn").disabled = false;
+      if (!state.viewTouched) state.view = "gif";
+      sync(); showPreview();
+    } catch (err) {
+      console.error("gif failed", err);
+      if (live()) { state.gifKey = null; label("gif unavailable"); toast("couldn't make the gif"); }
+    }
+  }
+
+  // ---------- saving
+  function toast(msg){ const t = $("toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2400); }
+  const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  function saveFile(file){
+    // Share sheet: "Save Image" on iPhone/iPad puts it in Photos; on Mac, "Add to Photos".
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file] }).then(() => toast("saved ♡")).catch(err => { if (err && err.name !== "AbortError") fallbackSave(file); });
+      return;
+    }
+    fallbackSave(file);
+  }
+  $("saveBtn").addEventListener("click", () => { if (state.file) saveFile(state.file); });
+  // the gif is saved straight to the device (a plain download), not handed to the share sheet
+  $("saveGifBtn").addEventListener("click", () => {
+    const file = state.gif; if (!file) return;
+    const url = URL.createObjectURL(file);
+    const a = document.createElement("a"); a.href = url; a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast("saved " + file.name);
+  });
+  function fallbackSave(file){
+    const url = URL.createObjectURL(file);
+    if (isIOS) { $("sheetImg").src = url; $("sheet").hidden = false; return; }
+    const a = document.createElement("a"); a.href = url; a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    toast("downloaded " + file.name);
+  }
+  $("sheetClose").addEventListener("click", () => { $("sheet").hidden = true; });
+  $("againBtn").addEventListener("click", openBooth);
+
+  // ---------- boot
+  applyBg();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawGarland);
+  sync();
+  if (store.get("setupDone", "")) openBooth(); else openSetup();
+})();
+</script>
+</body>
+</html>
